@@ -11,9 +11,10 @@ public class PlayerController : MonoBehaviour
     {
         Idle,
         Walking,
-        Running
+        Running,
+        dontMove
     }
-    playerState currentState;
+    public playerState currentState;
     public float Speed; //velocidad de movimiento.
 
     public float RotSpeed;
@@ -34,8 +35,15 @@ public class PlayerController : MonoBehaviour
  
     void Update()
     {
+        if(currentState == playerState.dontMove)
+        {
+            
+        }
+        else
+        {
         Callinputs();
         MovePlayer();
+        }
     }
 
 
@@ -73,6 +81,7 @@ public class PlayerController : MonoBehaviour
                 EfectoCorrer.Stop();
                 animator.SetBool("Running", false);
                 animator.SetBool("Walking", false);
+                AudioManager.instance.stopSFX();
 
          break;
 

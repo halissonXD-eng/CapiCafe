@@ -1,13 +1,16 @@
 using UnityEngine.SceneManagement;
 using UnityEngine;
 using System.Collections;
+using TMPro;
 
 public class GameManager : MonoBehaviour
 {
-
+    public int Dias = 1;
+    public int Dinero;
     public static GameManager instance;
 
     public Fader _fader;
+    [SerializeField] TMP_Text DineroUI;
 
     private void Awake() 
     {
@@ -23,8 +26,28 @@ public class GameManager : MonoBehaviour
     }
     void Start()
     {
+        if(_fader == null)
         _fader = GameObject.Find("Fade").GetComponent<Fader>();
+        EmpezarDia();
     }
+
+    void EmpezarDia()
+    {
+        
+    }
+
+    public void CambiarDia()
+    {
+        Dias += 1; 
+    }
+
+    public void SumarDinero(int _Dinero)
+    {
+        Dinero += _Dinero;
+        DineroUI.text = Dinero.ToString();
+    }
+
+    //Funciones que cambian el escenario
 
     public void CambioEscena(int Escena)
     {

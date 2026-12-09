@@ -20,7 +20,6 @@ public class TimeManager : MonoBehaviour
         segundos = Mathf.FloorToInt(tiempoActual % 60);
 
         Tiempo10Min();
-
     } 
 
     void Tiempo10Min()

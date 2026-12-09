@@ -46,4 +46,9 @@ public class AudioManager : MonoBehaviour
         GeneralMusicMixer.volume = volume;
     }
 
+    public void stopSFX()
+    {
+        GeneralSFXMixer.Stop();
+    }
+
 }
