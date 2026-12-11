@@ -33,9 +33,13 @@ public class Cliente : MonoBehaviour
     Transform LLendoObjetivo;
     NPCSpawn _NpcSpawn;
 
+    bool SpawnOtro = false;
+
+    public GameObject Taza;
+
     [Header("Condicionales")]
-    [SerializeField] bool Pidio = false;
-    [SerializeField] bool Comio = false;
+    [SerializeField] public bool Pidio = false;
+    [SerializeField] public bool Comio = false;
     [SerializeField] bool Furioso = false;
 
     // Start is called before the first frame update
@@ -70,6 +74,8 @@ public class Cliente : MonoBehaviour
 
             case Estados.Caminando:
             Debug.Log("NPC: Caminando");
+            
+            Taza.SetActive(false);
 
             if(distancia < 2)
                 {
@@ -124,8 +130,9 @@ public class Cliente : MonoBehaviour
 
             case Estados.EsperandoComida:
             Debug.Log("NPC: Esperando Comida "+ Tiempo);
-
             Tiempo -= Time.deltaTime;
+
+            AparicionAleatoriaNPC(1);
 
             if(Tiempo < 0)
                 {
@@ -145,6 +152,7 @@ public class Cliente : MonoBehaviour
             case Estados.comiendo:
             Debug.Log("NPC: Comiendo " + Tiempo);
             
+            Taza.SetActive(true);
             Tiempo -= Time.deltaTime;
 
             if(Tiempo < 0)
@@ -153,6 +161,7 @@ public class Cliente : MonoBehaviour
                     CalcularDistancia(Spawn);
                     LLendoObjetivo = Spawn;
                     _estados =Estados.Caminando;
+                    AparicionAleatoriaNPC(4);
                 }
             break;
 
@@ -213,6 +222,7 @@ public class Cliente : MonoBehaviour
 
     void OnEnable()
     {
+        SpawnOtro = false;
         Tiempo = 0;
         Pidio = false;
         Comio = false;
@@ -221,5 +231,18 @@ public class Cliente : MonoBehaviour
     void OnDisable()
     {
         _NpcSpawn.Devolver(this);
+    }
+
+    void AparicionAleatoriaNPC(int Numero)
+    {
+        // El numero 4 es para que siempre aparezca otro npc en el cafe
+        int NumeroAleatorio = Random.Range(1,3);
+
+        if(SpawnOtro == false && NumeroAleatorio == 3 || Numero == 4)
+        {
+            _NpcSpawn.Obtener(Spawn.position);
+            SpawnOtro = true;
+        }
+        
     }
 }

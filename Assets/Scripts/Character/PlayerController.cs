@@ -15,6 +15,9 @@ public class PlayerController : MonoBehaviour
         dontMove
     }
     public playerState currentState;
+
+    public bool LlevandoTaza = false;
+    public GameObject Taza ;
     public float Speed; //velocidad de movimiento.
 
     public float RotSpeed;
@@ -133,5 +136,10 @@ public class PlayerController : MonoBehaviour
 
         controller.Move(movexz);
         
+    }
+
+    public void ActivarDesactivarTaza(bool _LLevandoTaza)
+    {
+        Taza.SetActive(_LLevandoTaza);
     }
 }

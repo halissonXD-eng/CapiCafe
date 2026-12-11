@@ -9,16 +9,18 @@ public class Mostrador : MonoBehaviour , Iinteractuable
     public float TiempodeEspera;
     public float TiempoDeRespuesta => TiempodeEspera;
     BoxCollider _boxCollider;
+    public Cliente _cliente;
     public enum estados
     {
         Idle,
-        preparado
+        Atendido,
+        NPCEsperando
         
     }
 
     public estados _Estados;
     Renderer _render;
-    public Material Aprobado, Denegado;
+    public Material Aprobado, NPCEsperando , Idle;
 
     // Start is called before the first frame update
     void Start()
@@ -34,11 +36,19 @@ public class Mostrador : MonoBehaviour , Iinteractuable
             case estados.Idle:
             StopAllCoroutines();
             _boxCollider.enabled = true;
-            _render.material = Denegado;
+            _render.material = Idle;
 
             
             break;
-            case estados.preparado:
+            
+            case estados.NPCEsperando:
+
+            _boxCollider.enabled = true;
+            _render.material = NPCEsperando;
+
+            break;
+
+            case estados.Atendido:
             _boxCollider.enabled = false;
             _render.material = Aprobado;
 
@@ -48,10 +58,20 @@ public class Mostrador : MonoBehaviour , Iinteractuable
         }
     }
 
-    public void AtendiendoAlCliente(string Nombre)
+    public void AtendiendoAlCliente()
     {
-        Debug.Log(Nombre);
+        if(_cliente == null) return;
+
+        else
+        {
+        Debug.Log("Cliente");
+
+        _cliente.Pidio = true;
+
         _render.material = Aprobado;
+        }
+
+        
     }
 
     IEnumerator TiempoDeespera()
@@ -63,7 +83,7 @@ public class Mostrador : MonoBehaviour , Iinteractuable
     public void Interactuar(GameObject jugador)
     {
         Debug.Log("Interactuar llamado en " + name);
-        AtendiendoAlCliente(Objeto);
-        _Estados = estados.preparado;
+        AtendiendoAlCliente();
+        _Estados = estados.Atendido;
     }
 }

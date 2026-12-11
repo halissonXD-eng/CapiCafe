@@ -37,6 +37,18 @@ public class PlayerInteractor : MonoBehaviour
 
         if(TiempoPresionado >= Interaccion.TiempoDeRespuesta)
         {
+            if(Interaccion.Objeto == "Cafetera")
+            {
+                _playercontroller.LlevandoTaza = true;
+                _playercontroller.ActivarDesactivarTaza(_playercontroller.LlevandoTaza);
+            }
+
+            if(Interaccion.Objeto == "Cliente")
+            {
+                _playercontroller.LlevandoTaza = false;
+                _playercontroller.ActivarDesactivarTaza(_playercontroller.LlevandoTaza);
+            }
+
             IntentarInteractuar();
             EstaInteractuando = true;
             _playercontroller.currentState = PlayerController.playerState.Idle;
@@ -65,8 +77,7 @@ public class PlayerInteractor : MonoBehaviour
     }
 
     public void IntentarInteractuar()
-    {
-        
+    {   
         Interaccion?.Interactuar(gameObject);
     }
 

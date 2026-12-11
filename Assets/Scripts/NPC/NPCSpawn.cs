@@ -33,22 +33,33 @@ public class NPCSpawn : MonoBehaviour
 
     public Cliente Obtener(Vector3 posicion)
     {
-        Cliente npc;
+        Cliente npc = null;
 
-        if (disponibles.Count > 0)
-            npc = disponibles.Dequeue();
-        else if (puedeCrecer)
+        while (disponibles.Count > 0)
+        {
+            var candidato = disponibles.Dequeue();
+            if (!candidato.gameObject.activeSelf)
+            {
+                npc = candidato;
+                break;
+            }
+        }
+
+        if (npc == null)
+        {
+            if (!puedeCrecer) return null;
             npc = Crear();
-        else
-            return null;
-
-        npc.transform.position = Spawn.position;
+        }
+        // Esta parte era la que faltaba
+        npc.transform.position = posicion;
         npc.gameObject.SetActive(true);
         return npc;
     }
 
     public void Devolver(Cliente npc)
     {
+        if (!npc.gameObject.activeSelf) return;
+
         npc.gameObject.SetActive(false);
         disponibles.Enqueue(npc);
     }
